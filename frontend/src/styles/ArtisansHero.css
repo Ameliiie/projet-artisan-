@@ -1,0 +1,27 @@
+.artisans-hero {
+    min-height: 280px;
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url('../assets/images/liste-artisans.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    
+}
+
+.artisans-hero-content {
+    padding-left: 8%;
+    color: #FFFFFF;
+}
+
+.artisans-hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.artisans-hero p {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
