@@ -1,0 +1,162 @@
+/* CONTENEUR DE LA FICHE */
+
+.artisan-detail-container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* RETOUR À LA LISTE */
+
+.btn-back {
+    display: inline-block;
+    background-color: #C96F4A;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 5px 20px;
+    border-radius: 20px;
+    margin: 10px 0 25px 3%;
+}
+
+/* PRÉSENTATION DE L'ARTISAN */
+
+.artisan-presentation {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+    margin: 0 auto 25px;
+    width: fit-content;
+}
+
+/* PHOTO */
+
+.artisan-photo {
+    flex: 0 0 300px;
+    max-width: 300px;
+}
+
+.artisan-photo img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* INFORMATIONS */
+
+.artisan-informations {
+    flex: none;
+    margin-top: 0;
+    width: 350px;
+}
+
+.artisan-informations h1 {
+    color: #000000;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+
+.artisan-job,
+.artisan-city {
+    color: #000000;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.artisan-rating {
+    margin: 18px 0;
+    font-size: 1rem;
+}
+
+.artisan-website {
+    display: inline-block;
+    color: #000000;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ACTIONS */
+
+.artisan-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.btn-contact {
+    background-color: #C96F4A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 25px;
+    width: 230px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-favorite {
+    background-color: transparent;
+    color: #173653;
+    border: 1px solid #173653;
+    border-radius: 25px;
+    padding: 11px 20px;
+    width: 230px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .artisan-detail-container {
+        padding: 20px 16px 35px;
+    }
+
+    .artisan-presentation {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .artisan-photo {
+        flex: 1;
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+
+    }
+
+    .artisan-photo img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .artisan-informations h1 {
+        font-size: 1.6rem;
+        width: 100%;
+    }
+
+    .artisan-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .artisan-about h2 {
+        font-size: 1.25rem;
+    }
+}
