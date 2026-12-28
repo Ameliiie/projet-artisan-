@@ -20,7 +20,6 @@ function App() {
                 <Route path="/artisans/:id" element={<ArtisanDetail />} />
                 <Route path="/connexion" element={<Login />} />
                 <Route path="/inscription" element={<Register />} />
-                <Route path="/artisans/:id" element={<ArtisanDetail />} />
             </Routes>
 
             <Footer/>

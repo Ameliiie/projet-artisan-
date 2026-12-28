@@ -1,8 +1,9 @@
 const { Artisan, Metier, Categorie } = require('../models/associations');
+const { Op } = require('sequelize');
 
 // Récupération de tous les artisans avec filtres et pagination
 const getAllArtisans = async (filters) => {
-    const { metier, categorie, page = 1, limit = 10 } = filters;
+    const { metier, categories, recherche, localisation, page = 1, limit = 10 } = filters;
 
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
@@ -23,11 +24,33 @@ const getAllArtisans = async (filters) => {
     const offset = (pageNumber - 1) * limitNumber;
 
     if (metier) {
-        where.id_metier = metier;
+        const metierIds = metier.split(',').map(Number);
+
+        where.id_metier = {
+            [Op.in]: metierIds
+        };
     }
 
-    if (categorie) {
-        where['$Metier.id_categorie$'] = categorie;
+    if (categories) {
+        const categoryIds = categories.split(',').map(Number);
+
+        where['$Metier.id_categorie$'] = {
+            [Op.in]: categoryIds
+        };
+    }
+
+    // Recherche par nom d'entreprise
+    if (recherche) {
+        where.nom_entreprise = {
+            [Op.like]: `%${recherche}%`
+        };
+    }
+
+    // Recherche par localisation
+    if (localisation) {
+        where.adresse_entreprise = {
+            [Op.like]: `%${localisation}%`
+        };
     }
 
     const { count, rows: artisans } = await Artisan.findAndCountAll({
@@ -62,12 +85,12 @@ const getArtisanProfileByUserId = async (id_utilisateur) => {
         where: { id_utilisateur }
     });
     if (!artisan) {
-        const error = new Error ('Aucune fiche artisan associée à ce compte');
+        const error = new Error('Aucune fiche artisan associée à ce compte');
         error.statusCode = 404;
         throw error;
     }
     return artisan;
-    
+
 };
 
 // Récupération d'un artisan à partir de son identifiant
@@ -97,12 +120,12 @@ const getArtisanById = async (id) => {
 // Création de la fiche professionnelle d'un artisan
 const createArtisanProfile = async (id_utilisateur, artisanData) => {
     const existingProfile = await Artisan.findOne({
-        where: {id_utilisateur}
+        where: { id_utilisateur }
     });
 
-    if (existingProfile){
-        const error = new Error ('Une fiche professionnelle existe déjà pour ce compte');
-        error.statusCode= 409;
+    if (existingProfile) {
+        const error = new Error('Une fiche professionnelle existe déjà pour ce compte');
+        error.statusCode = 409;
         throw error;
     }
     const { id_metier, nom_entreprise, adresse_entreprise } = artisanData;
@@ -112,7 +135,7 @@ const createArtisanProfile = async (id_utilisateur, artisanData) => {
         error.statusCode = 400;
         throw error;
     }
-    
+
     // Vérifier que le métier existe dans la base de données
     const metier = await Metier.findByPk(id_metier);
     if (!metier) {
@@ -132,8 +155,8 @@ const createArtisanProfile = async (id_utilisateur, artisanData) => {
         photo: artisanData.photo || null
     });
 
-    
-return newArtisan;
+
+    return newArtisan;
 
 };
 
@@ -156,41 +179,41 @@ const updateArtisanProfile = async (id_utilisateur, artisanData = {}) => {
     });
 
     for (const [field, value] of Object.entries(updatedData)) {
-    if (value !== null && typeof value !== 'string') {
-        const error = new Error(`Le champ ${field} doit être une chaîne de caractères`);
-        error.statusCode = 400;
-        throw error;
+        if (value !== null && typeof value !== 'string') {
+            const error = new Error(`Le champ ${field} doit être une chaîne de caractères`);
+            error.statusCode = 400;
+            throw error;
+        }
+
+        if (typeof value === 'string' && value.trim() === '') {
+            const error = new Error(`Le champ ${field} ne peut pas être vide`);
+            error.statusCode = 400;
+            throw error;
+        }
     }
 
-    if (typeof value === 'string' && value.trim() === '') {
-        const error = new Error(`Le champ ${field} ne peut pas être vide`);
+    if (updatedData.telephone && updatedData.telephone.length > 20) {
+        const error = new Error('Le numéro de téléphone ne doit pas dépasser 20 caractères');
         error.statusCode = 400;
         throw error;
-    }
-    }
-   
-    if (updatedData.telephone && updatedData.telephone.length > 20) {
-    const error = new Error('Le numéro de téléphone ne doit pas dépasser 20 caractères');
-    error.statusCode = 400;
-    throw error;
     }
 
     if (updatedData.description && updatedData.description.length > 800) {
-    const error = new Error('La description ne doit pas dépasser 800 caractères');
-    error.statusCode = 400;
-    throw error;
+        const error = new Error('La description ne doit pas dépasser 800 caractères');
+        error.statusCode = 400;
+        throw error;
     }
 
     if (updatedData.site_web && updatedData.site_web.length > 255) {
-    const error = new Error('L’adresse du site web ne doit pas dépasser 255 caractères');
-    error.statusCode = 400;
-    throw error;
+        const error = new Error('L’adresse du site web ne doit pas dépasser 255 caractères');
+        error.statusCode = 400;
+        throw error;
     }
 
     if (updatedData.photo && updatedData.photo.length > 255) {
-    const error = new Error('Le chemin de la photo ne doit pas dépasser 255 caractères');
-    error.statusCode = 400;
-    throw error;
+        const error = new Error('Le chemin de la photo ne doit pas dépasser 255 caractères');
+        error.statusCode = 400;
+        throw error;
     }
 
 

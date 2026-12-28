@@ -1,38 +1,44 @@
+
 import '../styles/Home.css';
 
 import ArtisanCard from '../components/ArtisanCard';
+import { getAllArtisans } from '../services/artisanService';
 
 import heroImage from '../assets/images/hero.home.jpg';
-import boulangerImage from '../assets/images/boulanger.jpg';
-import toiletteurImage from '../assets/images/toiletteur.jpg';
 
-function Home() { 
-    const artisans = [
-    {
-        id: 1,
-        name: "Chez Paul",
-        job: "Boulanger",
-        city: "Lyon",
-        rating: 4.3,
-        image: boulangerImage
-    },
-    {
-        id: 2,
-        name: "Pet's Beauty",
-        job: "Toiletteur",
-        city: "Lyon",
-        rating: 4.1,
-        image: toiletteurImage
-    }
-];
+import { useState, useEffect } from 'react';
+
+function Home() {
+    const [artisans, setArtisans] = useState([]);
+    const [chargement, setChargement] = useState(true);
+    const [erreur, setErreur] = useState(null);
+
+    // Récupération des artisans depuis le BACK
+    useEffect(() => {
+        getAllArtisans({ page: 1, limit: 4 })
+            .then(data => {
+                setArtisans(data.artisans);
+            })
+            .catch(error => {
+                console.error(
+                    'Erreur lors de la récupération des artisans :',
+                    error
+                );
+                setErreur('Impossible de charger les artisans.');
+            })
+            .finally(() => {
+                setChargement(false);
+            });
+    }, []);
+
     return (
         <main className="home">
 
+            {/* BANNIÈRE D'ACCUEIL */}
             <section className="hero py-4">
                 <div className="container">
                     <div className="row align-items-center g-4">
 
-                        {/* Texte et recherche */}
                         <div className="col-12 col-md-6">
 
                             <h1 className="hero-title fw-bold mb-4">
@@ -42,10 +48,16 @@ function Home() {
                             </h1>
 
                             <p className="hero-description mb-4">
-                                Trouvez le professionnel qu'il vous faut pour donner vie à vos projets.
+                                Trouvez le professionnel qu'il vous faut
+                                pour donner vie à vos projets.
                             </p>
 
-                            <form className="hero-search d-flex align-items-center">
+                            <form
+                                className="hero-search d-flex align-items-center"
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                }}
+                            >
                                 <input
                                     type="search"
                                     className="form-control border-0"
@@ -64,7 +76,7 @@ function Home() {
 
                         </div>
 
-                        {/* Image */}
+                        {/* Image principale */}
                         <div className="col-12 col-md-6">
                             <div className="hero-image">
                                 <img
@@ -79,38 +91,56 @@ function Home() {
                 </div>
             </section>
 
+            {/* ARTISANS À DÉCOUVRIR */}
+            <section className="artisans-discover py-5">
 
-{/* Artisans à découvrir */}
+                <div className="container">
 
-<section className="artisans-discover py-5">
+                    <h2 className="text-center mb-5">
+                        Des artisans à découvrir
+                    </h2>
 
-    <div className="container">
+                    <div className="row g-4">
 
-        <h2 className="text-center mb-5">
-            Des artisans à découvrir
-        </h2>
+                        {chargement ? (
 
-        <div className="row g-4">
+                            <p>Chargement des artisans...</p>
 
-            {artisans.map((artisan) => (
-                <div className="col-12 col-md-6 col-lg-4" key={artisan.id}>
-                    <ArtisanCard artisan={artisan} />
+                        ) : erreur ? (
+
+                            <p role="alert">{erreur}</p>
+
+                        ) : artisans.length > 0 ? (
+
+                            artisans.map((artisan) => (
+                                <div
+                                    className="col-12 col-md-6 col-lg-4"
+                                    key={artisan.id_artisan}
+                                >
+                                    <ArtisanCard artisan={artisan} />
+                                </div>
+                            ))
+
+                        ) : (
+
+                            <p>Aucun artisan à découvrir pour le moment.</p>
+
+                        )}
+
+                    </div>
+
+                    <div className="text-center mt-4">
+                        <a
+                            href="/artisans"
+                            className="btn btn-discover w-100"
+                        >
+                            Découvrir tous les artisans
+                        </a>
+                    </div>
+
                 </div>
-            ))}
 
-        </div>
-
-        <div className="text-center mt-4">
-            <a href="/artisans" className="btn btn-discover w-100">
-            Découvrir tous les artisans
-            </a>
-        </div>
-
-    </div>
-
-</section>
-
-
+            </section>
 
         </main>
     );
