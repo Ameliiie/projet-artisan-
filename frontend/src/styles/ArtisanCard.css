@@ -16,6 +16,14 @@
     object-fit: cover;
 }
 
+/* IMAGE DE REMPLACEMENT */
+
+.artisan-card-image-placeholder {
+    width: 100%;
+    height: 180px;
+    background-color: #E8E2D8;
+}
+
 /* INFORMATIONS */
 
 .artisan-card-content {
