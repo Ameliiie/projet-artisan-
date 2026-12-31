@@ -187,3 +187,30 @@
         display: none;
     }
 }
+
+/* Bouton déconnexion */
+
+.header-logout-button {
+    padding: 8px 16px;
+    border: 1px solid #C47A45;
+    border-radius: 5px;
+    background-color: #C47A45;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.header-logout-button:hover {
+    background-color: #A96035;
+    border-color: #A96035;
+}
+
+/* Adaptation mobile */
+
+.mobile-menu-account .header-logout-button {
+    width: 100%;
+    margin-top: 10px;
+}

@@ -1,16 +1,33 @@
 
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { getStoredUser, logoutUser } from "../services/authService";
 import "../styles/Header.css";
 
 function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [user, setUser] = useState(null);
 
-    // Simulation : à relier à l'authentification plus tard
-    const isLoggedIn = false;
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // Récupérer l'utilisateur enregistré
+    useEffect(() => {
+
+        // récupère les informations depuis local Storage 
+        setUser(getStoredUser());
+
+    }, [location.pathname]);
 
     const closeMenu = () => {
         setMenuOpen(false);
+    };
+
+    const handleLogout = () => {
+        logoutUser();
+        setUser(null);
+        closeMenu();
+        navigate('/');
     };
 
     return (
@@ -65,19 +82,27 @@ function Header() {
 
                     {/* Profil ordinateur */}
                     <div className="header-profile">
-                        {isLoggedIn ? (
-                            <NavLink to="/profil">Mon profil</NavLink>
+                        {user ? (
+                            <ul>
+                                <li>
+                                    <NavLink to="/profil">Mon profil</NavLink>
+                                </li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        className="header-logout-button"
+                                        onClick={handleLogout}>
+                                        Déconnexion
+                                    </button>
+                                </li>
+                            </ul>
                         ) : (
                             <ul>
                                 <li>
-                                    <NavLink to="/connexion">
-                                        Connexion
-                                    </NavLink>
+                                    <NavLink to="/connexion">Connexion</NavLink>
                                 </li>
                                 <li>
-                                    <NavLink to="/inscription">
-                                        Inscription
-                                    </NavLink>
+                                    <NavLink to="/inscription">Inscription</NavLink>
                                 </li>
                             </ul>
                         )}
@@ -103,7 +128,6 @@ function Header() {
                         &times;
                     </button>
                 </div>
-
                 <ul>
                     <li>
                         <NavLink to="/" onClick={closeMenu}>
@@ -123,19 +147,18 @@ function Header() {
                 </ul>
 
                 <div className="mobile-menu-account">
-                    {isLoggedIn ? (
+                    {user ? (
                         <>
-                            <h3>Compte</h3>
+                            <h3>Mon compte</h3>
+
                             <NavLink to="/profil" onClick={closeMenu}>
                                 Mon profil
                             </NavLink>
-                            <NavLink to="/favoris" onClick={closeMenu}>
-                                Mes favoris
-                            </NavLink>
-                            <NavLink to="/demandes" onClick={closeMenu}>
-                                Mes demandes
-                            </NavLink>
-                            <button onClick={closeMenu}>
+
+                            <button
+                                type="button"
+                                className="header-logout-button"
+                                onClick={handleLogout}>
                                 Déconnexion
                             </button>
                         </>
@@ -144,6 +167,7 @@ function Header() {
                             <NavLink to="/connexion" onClick={closeMenu}>
                                 Connexion
                             </NavLink>
+
                             <NavLink to="/inscription" onClick={closeMenu}>
                                 Inscription
                             </NavLink>
