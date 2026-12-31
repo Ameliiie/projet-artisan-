@@ -1,0 +1,260 @@
+
+/* page inscription */
+
+.register-page {
+    display: flex;
+    width: 100%;
+    min-height: 650px;
+    background-color: #FFFFFF;
+    color: #263D50;
+}
+
+/* Formulaire */
+
+.register-form-container {
+    width: 50%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 45px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #FFFFFF;
+}
+
+.register-form-container h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #263D50;
+}
+
+.register-subtitle {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.register-form-container form {
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.register-field label {
+    font-size: 13px;
+    color: #263D50;
+}
+
+.register-field input,
+.register-field select {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 11px;
+    border: 1px solid #DADADA;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #263D50;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.register-field input::placeholder {
+    color: #A5A5A5;
+}
+
+.register-field input:focus,
+.register-field select:focus {
+    outline: none;
+    border-color: #C47A45;
+}
+
+/* Condition d'utilisation */
+
+.register-conditions {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.register-conditions input {
+    margin-top: 3px;
+    accent-color: #C47A45;
+}
+
+.register-conditions label {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Boouton d'inscription */
+
+.register-button {
+    display: block;
+    width: 180px;
+    margin: 20px auto 0;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background-color: #C47A45;
+    color: #FFFFFF;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.register-button:hover {
+    background-color: #A96035;
+}
+
+/* PRESENTATION AVEC PHOTO */
+
+
+.register-presentation {
+    width: 50%;
+    padding: 90px 40px 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.register-image {
+    width: 100%;
+    max-width: 430px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.register-presentation-content {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.register-presentation-content h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: #263D50;
+}
+
+.register-presentation-content p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #263D50;
+}
+
+
+/* Tablette */
+
+@media screen and (max-width: 1024px) {
+
+    .register-page {
+        justify-content: center;
+        min-height: auto;
+    }
+
+    .register-form-container {
+        width: 100%;
+        max-width: 550px;
+        padding: 45px 35px;
+    }
+
+    .register-presentation {
+        display: none;
+    }
+}
+
+/*  MOBILE*/
+
+@media screen and (max-width: 768px) {
+
+    .register-form-container {
+        padding: 35px 22px;
+    }
+
+    .register-form-container h1 {
+        font-size: 22px;
+    }
+
+    .register-subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .register-field {
+        margin-bottom: 14px;
+    }
+
+    .register-button {
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+/* Messages du formulaire */
+
+.register-error {
+    color: #B42318;
+    background-color: #FDECEC;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.register-success {
+    color: #217548;
+    background-color: #EAF6EE;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.register-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Affichage du mot de passe */
+
+.register-password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.register-password-container input {
+    width: 100%;
+    padding-right: 75px;
+}
+
+.register-password-toggle {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: transparent;
+    color: #263D50;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.register-password-toggle:hover {
+    color: #C47A45;
+}
+

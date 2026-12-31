@@ -5,8 +5,10 @@ import Artisans from './pages/Artisans';
 import ArtisanDetail from './pages/ArtisanDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
+
 import Header from './components/Header';
 import Footer from './components/Footer';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
     return (
@@ -20,6 +22,7 @@ function App() {
                 <Route path="/artisans/:id" element={<ArtisanDetail />} />
                 <Route path="/connexion" element={<Login />} />
                 <Route path="/inscription" element={<Register />} />
+                
             </Routes>
 
             <Footer/>
